@@ -64,12 +64,12 @@ describe("honesty invariant", () => {
     assert.equal(skill.zk_system, false);
   });
 
-  it("keeps the tracker config on a new ZKATTEST_DOWNLOADS placeholder", () => {
+  it("binds ZKATTEST_DOWNLOADS to the live KV namespace", () => {
     const toml = read("workers/download-tracker/wrangler.toml");
     assert.match(toml, /name = "zkattest-download-tracker"/);
     assert.match(toml, /binding = "DOWNLOADS"/);
     assert.match(toml, /ZKATTEST_DOWNLOADS/);
-    assert.match(toml, /id = "00000000000000000000000000000000"/);
+    assert.match(toml, /id = "09f6126945e948e0a2b43546ef90e1b2"/);
     assert.doesNotMatch(toml, /24454c5285d7443f846a70e3d124c877/);
     assert.doesNotMatch(toml, /816b8d5da5fd470f9c4e783f3c87ca77/);
     assert.match(toml, /\[observability\.traces\]/);
