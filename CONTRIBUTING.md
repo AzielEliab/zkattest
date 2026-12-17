@@ -10,6 +10,6 @@ Keep the honesty labels intact:
 
 Author identity on this repository is Aziel Eliab only. FragGate on aziel-runtime remains the runtime door. This repository is not a second door.
 
-Do not deploy `workers/download-tracker` from a pull request. A deploy needs an explicit OK, a new `ZKATTEST_DOWNLOADS` KV namespace, and the standing holds: Cap-7 ≠ ICANN, paid sat HELD, Remain-OFF.
+Do not deploy `workers/download-tracker` from a pull request. A deploy needs an explicit OK. The checked-in `ZKATTEST_DOWNLOADS` id is live; forks that self-host should create their own KV namespace. Standing holds: Cap-7 ≠ ICANN, paid sat HELD, Remain-OFF.
 
 Rebuild `workers/download-tracker/public/zkattest-0.1.0.tar.gz` with `npm run pack` when the tree changes, and commit the archive with the change.

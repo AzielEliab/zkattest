@@ -2,7 +2,7 @@
 
 Worker name: `zkattest-download-tracker`.
 
-This source is the landing page and the counted download. Tests do not deploy it, and a pull request does not deploy it. A deploy happens only after an explicit OK, with a new `ZKATTEST_DOWNLOADS` KV namespace. Cap-7 ≠ ICANN. Paid sat HELD. Remain-OFF.
+This source is the landing page and the counted download. Tests do not deploy it, and a pull request does not deploy it. A deploy happens only after an explicit OK. Cap-7 ≠ ICANN. Paid sat HELD. Remain-OFF.
 
 Expected route after that deploy: `https://zkattest-download-tracker.vibelock.workers.dev/`
 
@@ -10,7 +10,7 @@ Expected route after that deploy: `https://zkattest-download-tracker.vibelock.wo
 
 ## Count
 
-KV binding `DOWNLOADS`. Create namespace `ZKATTEST_DOWNLOADS` and replace the placeholder id in `wrangler.toml` before deploy. Do not reuse another product's namespace.
+KV binding `DOWNLOADS`. The id in `wrangler.toml` is the live `ZKATTEST_DOWNLOADS` namespace `09f6126945e948e0a2b43546ef90e1b2`. Forks that self-host should create their own KV namespace. Do not reuse another product's namespace.
 
 Key layout: `zkattest|owner|repo|branch|fork`.
 

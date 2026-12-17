@@ -108,7 +108,7 @@ These URLs are **active upon Cloudflare deploy**. This repository does not deplo
 
 `GET /` counts a view. `GET /download` and `GET /go` count a download and return `zkattest-0.1.0.tar.gz`. `POST /event` records a branch or fork. `GET /stats` uses strategy (b): displayed bot counts are the remainder `total - human`, so pre-split history shows as bot and is never inflated. `/v1` and `/mcp` do not increment counters. CORS allows `*`.
 
-The KV binding is `DOWNLOADS`. Deploy needs a **new** namespace titled `ZKATTEST_DOWNLOADS`. The id in `workers/download-tracker/wrangler.toml` is a placeholder. Do not reuse another product's namespace.
+The KV binding is `DOWNLOADS`. The id in `workers/download-tracker/wrangler.toml` is the live `ZKATTEST_DOWNLOADS` namespace `09f6126945e948e0a2b43546ef90e1b2`. Forks that self-host should create their own KV namespace. Do not reuse another product's namespace.
 
 Source and local notes: `workers/download-tracker/README.md`.
 
