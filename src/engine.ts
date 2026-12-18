@@ -93,6 +93,29 @@ async function sha256Hex(input: string | Uint8Array): Promise<string> {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+/** AUD-064: minimum caller-supplied salt strength, matching randomSalt() (16 CSPRNG bytes = 32 hex chars). */
+export const MIN_SALT_HEX_CHARS = 32;
+export const MIN_SALT_BYTES = 16;
+
+/**
+ * Returns null when a caller-supplied salt is acceptable, otherwise a reason.
+ * Hex salts must be at least 32 hex chars (16 bytes). Other salts must be at
+ * least 16 UTF-8 bytes. Salts made of a single repeated character are refused.
+ */
+export function callerSaltWeakness(salt: string): string | null {
+  if (/^[0-9a-fA-F]+$/.test(salt)) {
+    if (salt.length < MIN_SALT_HEX_CHARS) {
+      return "hex salt must be at least " + MIN_SALT_HEX_CHARS + " hex characters (16 bytes)";
+    }
+  } else if (new TextEncoder().encode(salt).length < MIN_SALT_BYTES) {
+    return "salt must be at least " + MIN_SALT_BYTES + " UTF-8 bytes";
+  }
+  if (new Set(Array.from(salt.toLowerCase())).size < 2) {
+    return "salt must not be a single repeated character";
+  }
+  return null;
+}
+
 function randomSalt(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -126,7 +149,20 @@ export async function commit(payload: Payload) {
   if (!witness) {
     return { ok: false as const, error: "witness is required", status: 400, ...honesty() };
   }
-  const salt = checkField("salt", payload && payload.salt) || randomSalt();
+  const suppliedSalt = checkField("salt", payload && payload.salt);
+  if (suppliedSalt) {
+    const weak = callerSaltWeakness(suppliedSalt);
+    if (weak) {
+      return {
+        ok: false as const,
+        error: "salt too weak: " + weak + ". Omit salt to use a generated 16-byte CSPRNG salt.",
+        code: "SALT-TOO-WEAK",
+        status: 400,
+        ...honesty(),
+      };
+    }
+  }
+  const salt = suppliedSalt || randomSalt();
   const commitment = await commitmentOf(salt, witness);
   return {
     ok: true as const,
